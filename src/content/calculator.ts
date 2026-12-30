@@ -1,5 +1,5 @@
 /**
- * Simulador de custo por burger (/hamburguerias).
+ * Conta de custo da carne (home e /simulador).
  * ⚠️ R$ 45/kg é só um valor inicial de exemplo; o visitante altera.
  */
 export const calculator = {
@@ -7,14 +7,12 @@ export const calculator = {
     /** Texto do campo de preço (aceita vírgula decimal). */
     pricePerKg: '45,00',
     grams: '150',
-    unitsPerMonth: '1500',
+    unitsPerMonth: '1.500',
   },
   quickGrams: [80, 100, 120, 150, 180, 200],
-  priceLabel: 'Preço do blend por kg',
   priceNote:
-    'R$ 45/kg é só um valor de exemplo: troque pelo preço que quiser comparar. O preço real depende do blend, do volume e da região. Peça a tabela.',
+    'R$ 45 é só um exemplo: troque pelo preço que quiser comparar. O preço real depende do blend, do volume e da região.',
   hint: 'Preencha preço, gramatura e quantidade com números maiores que zero para ver o custo.',
-  ctaLabel: 'Pedir tabela de preços',
 } as const;
 
 /** Faixa de volume do formulário a partir de burgers/mês. */

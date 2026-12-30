@@ -1,9 +1,8 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
-import { Crumb } from '@/components/Crumb';
 import { Footer } from '@/components/Footer';
 import { Header } from '@/components/Header';
-import { SiteMobileCta } from '@/components/SiteMobileCta';
+import { PageHero } from '@/components/PageHero';
 import { pages } from '@/content/pages';
 
 // O Next injeta <meta name="robots" content="noindex"> automaticamente no 404.
@@ -18,31 +17,23 @@ export default function NotFound() {
     <>
       <Header />
       <main id="conteudo">
-        <section className="notfound dark">
-          <div className="container">
-            <Crumb current="404" />
-            <h1 className="h1" style={{ maxWidth: '12ch' }}>
-              Esse corte não está no cardápio.
-            </h1>
-            <p className="lead" style={{ marginTop: 24 }}>
-              A página que você procura não existe ou mudou de endereço.
-            </p>
-            <div className="hero__actions">
-              <Link className="btn btn--red" href="/">
-                Voltar ao início
-              </Link>
-              <Link className="btn btn--outline-light" href="/blends">
+        <PageHero
+          tone="on-red"
+          title="Esse corte não está no cardápio"
+          lead="A página que você procura não existe ou mudou de endereço."
+          actions={
+            <>
+              <Link className="btn" href="/blends">
                 Ver os blends
               </Link>
-            </div>
-          </div>
-          <span className="page-hero__num" aria-hidden="true">
-            /404
-          </span>
-        </section>
+              <Link className="btn btn--ghost" href="/">
+                Voltar ao início
+              </Link>
+            </>
+          }
+        />
       </main>
       <Footer />
-      <SiteMobileCta />
     </>
   );
 }

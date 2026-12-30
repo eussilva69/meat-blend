@@ -5,14 +5,14 @@ import { site } from '@/content/site';
 import { routePath } from './routes';
 
 /** Título completo, como aparece na aba e no Open Graph. */
-export const fullTitle = (page: PageSeo): string =>
+const fullTitle = (page: PageSeo): string =>
   page.absoluteTitle ? page.title : `${page.title} | ${site.name}`;
 
 /**
  * Metadata de uma página. O Next mescla metadata de forma rasa (objetos como `openGraph`
  * são substituídos, não combinados), por isso cada página recebe o bloco completo.
  */
-export function buildMetadata(page: PageSeo, extra: Metadata = {}): Metadata {
+export function buildMetadata(page: PageSeo): Metadata {
   const title = fullTitle(page);
   const path = routePath(page.path);
   return {
@@ -29,6 +29,5 @@ export function buildMetadata(page: PageSeo, extra: Metadata = {}): Metadata {
       images: [{ url: ogImage.src, width: ogImage.width, height: ogImage.height, alt: ogImage.alt }],
     },
     twitter: { card: 'summary_large_image' },
-    ...extra,
   };
 }

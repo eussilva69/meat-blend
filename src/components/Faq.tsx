@@ -1,11 +1,10 @@
 import type { FaqItem } from '@/content/faq';
 import { withMarkers } from '@/lib/markers';
-import { Reveal } from './Reveal';
 
 /** Perguntas frequentes em <details> nativos (abrem sem JavaScript). */
-export function Faq({ items, delay = 0.08 }: { items: FaqItem[]; delay?: number }) {
+export function Faq({ items }: { items: FaqItem[] }) {
   return (
-    <Reveal className="faq" delay={delay}>
+    <div className="faq">
       {items.map((item) => (
         <details key={item.question}>
           <summary>{item.question}</summary>
@@ -16,6 +15,6 @@ export function Faq({ items, delay = 0.08 }: { items: FaqItem[]; delay?: number 
           </div>
         </details>
       ))}
-    </Reveal>
+    </div>
   );
 }

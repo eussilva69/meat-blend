@@ -1,42 +1,96 @@
 /* ==========================================================================
-   Tokens de design
-   Identidade: Guia visual Meat Blend (2024)
-   Cores: vermelho #CD3B44 · creme #EBE4E2 · preto · branco
-   Tipografia: Exo (marca/títulos) + Hanken Grotesk (textos)
-   As fontes chegam por next/font (src/app/fonts.ts) como --font-exo e --font-hanken.
+   Tokens. Identidade: guia visual da Meat Blend (vermelho, creme, preto, branco).
+   Um componente nunca escolhe cor direto: usa --bg, --fg, --muted, --line, --trace e
+   --btn-*, que mudam conforme o fundo da seção (.on-white, .on-rose, .on-red, .on-dark).
    ========================================================================== */
 
 :root {
   /* Paleta oficial */
-  --red: #CD3B44;          /* RGB 205 59 68 · Pantone 1797 CP */
-  --cream: #EBE4E2;        /* RGB 235 228 226 · Pantone P 51-1 C */
-  --black: #000000;
-  --white: #FFFFFF;
+  --red: #cd3b44;
+  --rose: #ebe4e2;
+  --black: #000;
+  --white: #fff;
 
-  /* Apoio (derivados do guia) */
-  --red-deep: #B3333B;     /* hover */
-  --red-ink: #B02E37;      /* vermelho para textos pequenos em fundo claro (AA) */
-  --wine: #5A2C33;         /* isotipo sobre carvão (capa do guia) */
-  --char: #232629;         /* carvão das aberturas do guia */
-  --char-2: #2C3034;
-  --night: #0B0B0C;
-  --paper: #F3F0EE;
-  --ink: #111213;
+  /* Apoio */
+  --red-ink: #b02e37; /* vermelho para texto e hover em fundo claro (AA) */
+  --graphite: #232629; /* grafite das capas do guia */
+  --wine: #5c2e33; /* o boi ampliado sobre o grafite, na capa do guia */
+  --ink: #1a1b1d;
 
-  /* Tokens contextuais (mudam em fundos escuros/vermelhos) */
-  --muted: #5C5856;
-  --line: rgba(17, 18, 19, .12);
-  --line-strong: rgba(17, 18, 19, .24);
-  --eyebrow: var(--red-ink);
-  --accent: var(--red-ink);   /* papel 5,62 · creme 5,08 · branco 6,38 (FX-22) */
-
-  --f-display: var(--font-exo), "Exo", "Segoe UI", system-ui, sans-serif;
-  --f-body: var(--font-hanken), "Hanken Grotesk", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --f-display: var(--font-exo), 'Segoe UI', system-ui, sans-serif;
+  --f-body: var(--font-hanken), system-ui, -apple-system, 'Segoe UI', sans-serif;
 
   --maxw: 1240px;
   --pad: clamp(16px, 4vw, 48px);
-  --sec: clamp(64px, 8vw, 120px);
-  --header-h: 84px;
-  --r: 6px;
-  --ease: cubic-bezier(.2, .7, .2, 1);
+  --sec: clamp(64px, 8.5vw, 128px);
+  --header-h: 72px;
+  --radius: 4px;
+  --cut: clamp(28px, 4vw, 56px); /* canto chanfrado das fotos */
+  --ease: cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+
+/* --trace: cor do boi ampliado (Ox.tsx). Todo texto da seção passa em AA também sobre ela. */
+:root,
+.on-white,
+.form-card,
+.label-card {
+  --bg: var(--white);
+  --fg: var(--ink);
+  --muted: #5c5856;
+  --line: #d8d0cd;
+  --accent: var(--red-ink);
+  --trace: var(--rose);
+  --focus: var(--black);
+  --btn-bg: var(--red);
+  --btn-fg: var(--white);
+  --btn-hover: var(--red-ink);
+}
+
+.on-rose {
+  --bg: var(--rose);
+  --fg: var(--ink);
+  --muted: #55504e;
+  --line: #c9bfbb;
+  --accent: #a62932;
+  --trace: #ddd2ce;
+  --focus: var(--black);
+  --btn-bg: var(--red);
+  --btn-fg: var(--white);
+  --btn-hover: var(--red-ink);
+}
+
+.on-red {
+  --bg: var(--red);
+  --fg: var(--white);
+  --muted: var(--white);
+  --line: rgb(255 255 255 / 0.45);
+  --accent: var(--white);
+  --trace: #b42f38;
+  --focus: var(--white);
+  --btn-bg: var(--black);
+  --btn-fg: var(--white);
+  --btn-hover: var(--graphite);
+}
+
+.on-dark {
+  --bg: var(--graphite);
+  --fg: var(--white);
+  --muted: #cfc8c5;
+  --line: rgb(235 228 226 / 0.28);
+  --accent: var(--rose);
+  --trace: var(--wine);
+  --focus: var(--white);
+  --btn-bg: var(--red);
+  --btn-fg: var(--white);
+  --btn-hover: var(--red-ink);
+}
+
+.on-white,
+.on-rose,
+.on-red,
+.on-dark,
+.form-card,
+.label-card {
+  background-color: var(--bg);
+  color: var(--fg);
 }

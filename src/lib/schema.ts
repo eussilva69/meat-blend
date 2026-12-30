@@ -32,7 +32,7 @@ export const organization = () => ({
   ],
 });
 
-/** Trilha igual ao crumb visível: "meat blend" › página. */
+/** Trilha: "meat blend" › página. */
 export const breadcrumb = (name: string, path: string) => ({
   '@context': 'https://schema.org',
   '@type': 'BreadcrumbList',

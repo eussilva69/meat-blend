@@ -8,5 +8,5 @@ const AVAILABLE = [480, 800, 1200];
 export default function imageLoader({ src, width }: { src: string; width: number; quality?: number }): string {
   if (!src.startsWith('/img/fotos/')) return src;
   const w = AVAILABLE.find((a) => a >= width) ?? AVAILABLE[AVAILABLE.length - 1];
-  return src.replace(/\.jpe?g$/i, `-${w}.webp`);
+  return src.replace(/\.(jpe?g|webp)$/i, `-${w}.webp`);
 }

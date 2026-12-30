@@ -2,15 +2,12 @@
  * FONTE ÚNICA dos dados da empresa.
  *
  * ⚠️ Vários valores abaixo ainda são MARCADORES (não estavam no material do cliente).
- * Troque aqui e o site inteiro é atualizado. Veja a tabela de pendências no README.
+ * Troque aqui e o site inteiro é atualizado. `npm run pendencias` lista o que falta.
  */
 export const site = {
   name: 'Meat Blend',
   /** Nome em caixa-baixa, como aparece na marca (proximidade). */
   nameLower: 'meat blend',
-  values: 'exclusiva / rigorosa / segura',
-  /** Valores da marca, renderizados com "/" vermelho decorativo entre eles. */
-  valuesList: ['exclusiva', 'rigorosa', 'segura'],
   description:
     'Fornecedor de blend de carne bovina para hamburguerias: gordura padronizada, gramatura exata e entrega congelada. Peça uma amostra e teste na chapa.',
 

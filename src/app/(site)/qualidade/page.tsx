@@ -1,17 +1,16 @@
-import { IconCards } from '@/components/Cards';
-import { Checklist } from '@/components/Checklist';
 import { CtaBand } from '@/components/CtaBand';
-import { Eyebrow } from '@/components/Eyebrow';
 import { JsonLd } from '@/components/JsonLd';
-import { MediaFrame } from '@/components/MediaFrame';
+import { Ox } from '@/components/Ox';
 import { PageHero } from '@/components/PageHero';
-import { Reveal } from '@/components/Reveal';
+import { Photo } from '@/components/Photo';
 import { SectionHead } from '@/components/SectionHead';
-import { Timeline, Tips } from '@/components/Steps';
-import { coldChainChecklist, traceabilityCards } from '@/content/benefits';
+import { Stamp } from '@/components/Stamp';
+import { Steps, TextList } from '@/components/Steps';
+import { coldChain, labelFields } from '@/content/benefits';
 import { photos } from '@/content/images';
 import { pages } from '@/content/pages';
 import { qualityTimeline, storageTips } from '@/content/process';
+import { imageSizes } from '@/lib/imageSizes';
 import { buildMetadata } from '@/lib/metadata';
 import { breadcrumb } from '@/lib/schema';
 
@@ -21,81 +20,67 @@ export default function QualidadePage() {
   return (
     <main id="conteudo">
       <JsonLd data={breadcrumb(pages.qualidade.crumb, pages.qualidade.path)} />
+
       <PageHero
-        crumb="qualidade"
-        title={
-          <>
-            Rigorosa no processo. <em>Segura</em> no prato.
-          </>
+        tone="on-dark"
+        title="Rigor na moagem. Segurança na chapa."
+        lead="O mesmo método, lote após lote. Veja por onde a carne passa antes de chegar à sua cozinha."
+        media={
+          <Photo
+            image={photos.medalhoesCrus4x3}
+            alt="Porções de carne bovina crua sobre papel, com sal e pimenta ao lado"
+            sizes={imageSizes.half}
+            priority
+          />
         }
-        lead="Consistência não é sorte: é método repetido todo dia, lote após lote."
-        num="/04"
       />
 
-      {/* PROCESSO */}
-      <section className="section bg-paper" aria-labelledby="processo-titulo">
+      <section className="section on-white" aria-labelledby="processo-titulo">
         <div className="container split split--top">
-          <Reveal className="sticky">
-            <Eyebrow>Processo</Eyebrow>
-            <h2 className="h2" id="processo-titulo" style={{ marginTop: 18 }}>
-              Seis etapas, nenhum atalho.
-            </h2>
-            <MediaFrame
-              image={photos.carneTemperos}
-              alt="Peça de carne bovina crua sobre tábua, com pimenta, alho e alecrim"
-              variant="tall"
-              ribbon="stripe"
-              position="50% 45%"
-              style={{ marginTop: 36 }}
-            />
-          </Reveal>
-          <Timeline items={qualityTimeline} />
+          <h2 className="h1 sticky" id="processo-titulo">
+            Seis etapas, na mesma ordem
+          </h2>
+          <Steps items={qualityTimeline} vertical />
         </div>
       </section>
 
-      {/* CADEIA DE FRIO */}
-      <section className="section bg-char" aria-labelledby="frio-titulo">
+      <section className="bleed on-dark" aria-labelledby="frio-titulo">
+        <Photo
+          className="bleed__photo"
+          image={photos.carneGelo}
+          alt="Corte de carne bovina crua sobre gelo picado"
+          sizes={imageSizes.bleed}
+        />
+        <div className="bleed__text stack">
+          <h2 className="h1" id="frio-titulo">
+            −18 °C do nosso freezer até o seu
+          </h2>
+          <p className="lead">O blend sai congelado, viaja congelado e chega congelado.</p>
+          <TextList items={coldChain} />
+        </div>
+      </section>
+
+      <section className="section with-ox with-ox--left on-rose" aria-labelledby="lote-titulo">
+        <Ox />
         <div className="container split">
-          <MediaFrame
-            image={photos.carneGelo}
-            alt="Corte de carne bovina crua sobre gelo picado"
-            ribbon="seal"
-            position="50% 40%"
-            reveal
-          />
-          <Reveal className="stack stack--lg" delay={0.1}>
-            <Eyebrow>Cadeia de frio</Eyebrow>
-            <p className="bigstat">
-              <span aria-hidden="true">
-                −18<small>°C</small>
-              </span>
-              <span className="sr-only">Menos 18 graus Celsius</span>
-            </p>
-            <h2 className="h2" id="frio-titulo">
-              Do nosso freezer até o seu, sem quebrar o frio.
+          <div className="stack">
+            <h2 className="h1" id="lote-titulo">
+              Todo lote tem registro
             </h2>
             <p className="lead">
-              Temperatura é segurança alimentar. Por isso o frio acompanha o blend em todas as etapas, da produção à
-              sua câmara.
+              A etiqueta diz o que é, quando foi feito e até quando usar. Serve pro seu estoque, pra sua equipe e pra
+              vigilância sanitária.
             </p>
-            <Checklist items={coldChainChecklist} />
-          </Reveal>
+            <Stamp />
+          </div>
+          <TextList items={labelFields} className="label-card" />
         </div>
       </section>
 
-      {/* RASTREABILIDADE */}
-      <section className="section bg-cream" aria-labelledby="garantias-titulo">
+      <section className="section on-white" aria-labelledby="armazenar-titulo">
         <div className="container">
-          <SectionHead eyebrow="Rastreabilidade" titleId="garantias-titulo" title="Tudo o que sai daqui tem registro." />
-          <IconCards items={traceabilityCards} />
-        </div>
-      </section>
-
-      {/* NA SUA COZINHA */}
-      <section className="section bg-paper" aria-labelledby="armazenar-titulo">
-        <div className="container">
-          <SectionHead eyebrow="Na sua cozinha" titleId="armazenar-titulo" title="Como armazenar e preparar." />
-          <Tips items={storageTips} />
+          <SectionHead titleId="armazenar-titulo" title="Na sua cozinha" lead="Como armazenar e preparar." />
+          <TextList items={storageTips} className="text-list text-list--4" />
         </div>
       </section>
 

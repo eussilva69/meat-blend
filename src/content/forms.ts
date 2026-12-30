@@ -58,11 +58,8 @@ export type WhatsAppFormConfig = {
   requiredNote: string;
   rows: FormRow[];
   submit: string;
-  /**
-   * Nota abaixo do botão. `lead` pode conter marcadores [a confirmar…].
-   * O link de privacidade e o e-mail são montados pelo componente.
-   */
-  note: { lead?: string; privacyBefore: string; privacyText: string; privacyAfter: string };
+  /** Nota abaixo do botão. O link de privacidade e o e-mail são montados pelo componente. */
+  note: { privacyBefore: string; privacyText: string; privacyAfter: string };
   /** Abre o link de privacidade em nova aba (landing page). */
   privacyNewTab?: boolean;
 };
@@ -109,7 +106,7 @@ const negocio: InputField = {
   waLabel: 'Negócio',
   type: 'text',
   autoComplete: 'organization',
-  placeholder: 'Hamburgueria, dark kitchen, food truck…',
+  placeholder: 'Ou o nome do projeto',
   required: true,
   error: 'Informe o nome do negócio (ou do projeto, se ainda vai abrir).',
 };
@@ -129,7 +126,7 @@ const cidade: InputField = {
 const volumeContato: SelectField = {
   id: 'volume',
   name: 'volume',
-  label: 'Burgers vendidos por mês',
+  label: 'Burgers por mês',
   waLabel: 'Burgers por mês',
   type: 'select',
   optional: true,
@@ -194,7 +191,6 @@ export const lpForm: WhatsAppFormConfig = {
   rows: [[nome, negocio], cidade, volumeLp],
   submit: 'Pedir amostra pelo WhatsApp',
   note: {
-    lead: 'Amostra [a confirmar: grátis / R$ X] · Sem compromisso de compra [a confirmar] · Resposta [a confirmar: em até X horas úteis].',
     privacyBefore: 'Seus dados servem só para este contato (',
     privacyText: 'privacidade',
     privacyAfter: ').',

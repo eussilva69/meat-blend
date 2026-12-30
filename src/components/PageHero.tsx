@@ -1,57 +1,36 @@
-import Image from 'next/image';
 import type { ReactNode } from 'react';
-import type { ImageAsset } from '@/content/images';
-import { imageSizes } from '@/lib/imageSizes';
-import { Crumb } from './Crumb';
-import { PhotoRibbon, type PhotoRibbonVariant } from './PhotoRibbon';
+import { Ox } from './Ox';
 
 type PageHeroProps = {
-  /** Trilha "meat blend/<crumb>". */
-  crumb: string;
   title: ReactNode;
   lead?: ReactNode;
-  /** Botões abaixo do lead. */
+  /** Fundo da abertura. */
+  tone?: 'on-red' | 'on-dark' | 'on-rose';
+  /** Botões abaixo do texto. */
   actions?: ReactNode;
-  /** Foto de produto à direita (variante --media). É a candidata a LCP: carrega com prioridade. */
-  media?: { image: ImageAsset & { alt: string; position?: string }; ribbon?: boolean | PhotoRibbonVariant };
-  /** Numeral gigante no canto ("/02"). */
-  num?: string;
-  /** Versão baixa (política de privacidade). */
-  small?: boolean;
+  /** Coluna da direita (foto, símbolo). */
+  media?: ReactNode;
+  /** Conteúdo logo abaixo do texto, na largura toda. */
+  children?: ReactNode;
 };
 
-/** Abertura das páginas internas, no estilo das aberturas do guia de marca. */
-export function PageHero({ crumb, title, lead, actions, media, num, small = false }: PageHeroProps) {
-  const className = ['page-hero', small && 'page-hero--sm', media && 'page-hero--media', 'dark']
-    .filter(Boolean)
-    .join(' ');
+/**
+ * Abertura das páginas internas, com o boi da marca cortado pela borda. `data-hero` = já tem
+ * botão de ação na abertura, e a barra de CTA do celular (MobileCta) espera ela sair da tela.
+ */
+export function PageHero({ title, lead, tone = 'on-rose', actions, media, children }: PageHeroProps) {
   return (
-    <section className={className}>
-      <div className="container">
-        <Crumb current={crumb} />
-        <h1 className="h1">{title}</h1>
-        {lead ? <p className="lead">{lead}</p> : null}
-        {actions ? <div className="hero__actions">{actions}</div> : null}
-        {media ? (
-          <figure className="page-hero__media">
-            <Image
-              src={media.image.src}
-              alt={media.image.alt}
-              width={media.image.width}
-              height={media.image.height}
-              sizes={imageSizes.pageHero}
-              style={media.image.position ? { objectPosition: media.image.position } : undefined}
-              priority
-            />
-            <PhotoRibbon variant={typeof media.ribbon === 'string' ? media.ribbon : 'seal'} />
-          </figure>
-        ) : null}
+    <section className={`page-hero with-ox ${tone}`} data-hero={actions ? '' : undefined}>
+      <Ox />
+      <div className={media ? 'container page-hero__grid' : 'container'}>
+        <div>
+          <h1 className="display">{title}</h1>
+          {lead ? <p className="lead">{lead}</p> : null}
+          {actions ? <div className="actions">{actions}</div> : null}
+        </div>
+        {media}
+        {children}
       </div>
-      {num ? (
-        <span className="page-hero__num" aria-hidden="true">
-          {num}
-        </span>
-      ) : null}
     </section>
   );
 }

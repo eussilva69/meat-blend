@@ -24,48 +24,38 @@ const brand = (file: string, width: number, height: number): ImageAsset => ({
 });
 
 /**
- * Cada foto já vem RECORTADA na proporção do slot principal (FX-14), em 1200 px (JPEG) +
- * variantes WebP `<nome>-480/-800/-1200.webp` usadas pela exportação estática
- * (src/lib/imageLoader.ts). No modo servidor o next/image gera os tamanhos sozinho.
+ * Fotos usadas nas páginas, em JPEG de 1200 px. Cada uma tem variantes WebP
+ * `<nome>-480/-800/-1200.webp` para a exportação estática (src/lib/imageLoader.ts);
+ * no modo servidor o next/image gera os tamanhos sozinho.
  */
 export const photos = {
-  /** 4:5 · hero da home */
-  heroSmash: photo('hero-smash.jpg', 1200, 1500),
-  /** 5:4 · blend-row/card Clássico */
-  burgerClassico: photo('burger-classico.jpg', 1200, 960),
-  /** 5:4 · reserva */
-  burgerDuplo: photo('burger-duplo.jpg', 1200, 960),
-  /** 5:4 · blend-row/card Costela */
-  burgerTriplo: photo('burger-triplo.jpg', 1200, 960),
-  /** 5:4 · blend-row/card Fraldinha */
-  burgerGourmet: photo('burger-gourmet.jpg', 1200, 960),
-  /** 5:4 · blend-row/card Smash (recorte do hero-smash, FX-31) */
-  smashLinha: photo('smash-linha.jpg', 1200, 960),
-  /** 1:1 · home, Para hamburguerias */
-  burgersTrio: photo('burgers-trio.jpg', 1200, 1200),
-  /** 4:3 · hero de /hamburguerias */
-  burgersTrio4x3: photo('burgers-trio-4x3.jpg', 1200, 900),
-  /** 4:5 · Sobre e foto pequena do manifesto da home */
-  cortesCrus: photo('cortes-crus.jpg', 1200, 1500),
-  /** 4:5 · manifesto da home */
+  /** Home */
   medalhoesCrus: photo('medalhoes-crus.jpg', 1200, 1500),
-  /** 4:3 · hero de /blends */
+  /** Para hamburguerias */
+  burgersTrio4x3: photo('burgers-trio-4x3.jpg', 1200, 900),
+  /** Qualidade */
   medalhoesCrus4x3: photo('medalhoes-crus-4x3.jpg', 1200, 900),
-  /** 3:4 · Qualidade (processo) */
-  carneTemperos: photo('carne-temperos.jpg', 1200, 1600),
-  /** 4:5 · Qualidade (cadeia de frio) */
   carneGelo: photo('carne-gelo.jpg', 1200, 1500),
+  /** A marca */
+  cortesCrus: photo('cortes-crus.jpg', 1200, 1500),
 } as const;
 
+/** Burgers recortados (WebP com fundo transparente), com as mesmas variantes de tamanho. */
+export const cutouts = {
+  smash: photo('recorte-smash.webp', 1079, 780),
+  duplo: photo('recorte-duplo.webp', 901, 649),
+  classico: photo('recorte-classico.webp', 866, 707),
+  triplo: photo('recorte-triplo.webp', 902, 847),
+  gourmet: photo('recorte-gourmet.webp', 889, 706),
+} as const;
 export const brandImages = {
   logotipoCreme: brand('logotipo-creme.svg', 2002, 822),
-  monogramaCreme: brand('monograma-creme.svg', 1001, 913),
-  isotipoVermelho: brand('isotipo-vermelho.svg', 1001, 954),
+  logotipoVermelho: brand('logotipo-vermelho.svg', 2002, 822),
 } as const;
 
 export const ogImage = {
   src: '/img/og-image.jpg',
   width: 1200,
   height: 630,
-  alt: 'Logotipo meat blend e a frase “O blend que vira assinatura da sua casa” ao lado de um hambúrguer duplo',
+  alt: 'Logotipo meat blend e a frase “O blend que vira assinatura da sua casa” ao lado de um hambúrguer duplo à frente do boi da marca',
 } as const;

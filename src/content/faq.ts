@@ -1,7 +1,9 @@
 /**
- * Perguntas frequentes: lista mestra (fonte única). Cada resposta é uma lista de parágrafos.
- * Textos entre colchetes [a confirmar…] são MARCADORES: preencha com o dado real do cliente.
- * Perguntas sem marcador entram no JSON-LD FAQPage de /hamburguerias automaticamente.
+ * Perguntas frequentes (fonte única). Cada resposta é uma lista de parágrafos.
+ *
+ * `draft: true` = a resposta depende de dado que o cliente ainda não informou. O rascunho fica
+ * guardado aqui, com os [a confirmar…], e não é publicado. Preencha e apague o `draft`.
+ * As perguntas publicadas entram sozinhas no JSON-LD FAQPage de /hamburguerias.
  */
 export type FaqItem = {
   question: string;
@@ -10,6 +12,7 @@ export type FaqItem = {
 
 type MasterItem = FaqItem & {
   id: string;
+  draft?: true;
   /** Versão da resposta usada na landing page, quando difere. */
   answerLp?: string[];
 };
@@ -19,11 +22,12 @@ export const faqMaster: MasterItem[] = [
     id: 'amostra',
     question: 'Como funciona a amostra?',
     answer: [
-      'Você conta como é a sua operação (estilo de burger, volume e equipamento) e a gente indica os blends mais adequados. A amostra chega [a confirmar: por entrega própria / visita do comercial / transportadora], com [a confirmar: quantidade, ex.: X discos de cada blend indicado], para você testar na sua chapa, com a sua equipe.',
+      'Você conta como é a sua operação: estilo de burger, volume e equipamento. A gente indica os blends que fazem sentido e combina o envio pelo WhatsApp. Você testa na sua chapa, com a sua equipe.',
     ],
   },
   {
     id: 'amostra-paga',
+    draft: true,
     question: 'A amostra é paga?',
     answer: [
       '[a confirmar: é gratuita / custa R$ X, abatidos no primeiro pedido / o frete fica por conta de quem pede]. Em qualquer caso, você só fecha pedido depois de testar.',
@@ -33,7 +37,7 @@ export const faqMaster: MasterItem[] = [
     id: 'preco',
     question: 'Quanto custa o blend?',
     answer: [
-      'Depende do blend, do formato, da gramatura e do volume por mês. Peça a tabela pelo WhatsApp e receba os valores e as condições para a sua região. Para estimar o custo de carne por burger, use o simulador desta página.',
+      'Depende do blend, do formato, da gramatura e do volume por mês. Peça a tabela pelo WhatsApp e receba os valores e as condições para a sua região. Para estimar o custo de carne por burger, use o simulador de custo do site.',
     ],
     answerLp: [
       'Depende do blend, do formato, da gramatura e do volume por mês. Peça a tabela pelo WhatsApp e receba os valores e as condições para a sua região.',
@@ -41,23 +45,23 @@ export const faqMaster: MasterItem[] = [
   },
   {
     id: 'minimo',
-    question: 'Qual é o pedido mínimo?',
+    question: 'Vendo pouco, ou ainda vou abrir. Vocês atendem?',
     answer: [
-      '[a confirmar: X kg (ou R$ X) por entrega; pode / não pode misturar blends e formatos]. Vende pouco ou ainda vai abrir? Conte no contato e a gente vê a melhor forma de atender.',
+      'Conte o seu volume no contato, mesmo que seja uma previsão, e a gente vê a melhor forma de atender. O pedido mínimo é informado junto com a tabela de preços.',
     ],
   },
   {
     id: 'entrega',
-    question: 'Vocês entregam na minha cidade? Em quanto tempo?',
+    question: 'Vocês entregam na minha cidade?',
     answer: [
-      'Hoje atendemos [a confirmar: cidades / regiões]. O prazo é de [a confirmar: X dias úteis] depois do pedido confirmado, com entrega [a confirmar: semanal / quinzenal] em dia combinado. Está fora dessa área? Informe a sua cidade no WhatsApp ou no formulário que a gente verifica.',
+      'Informe a cidade no formulário ou no WhatsApp. A gente confirma se atende e passa o prazo e os dias de entrega na sua região.',
     ],
   },
   {
     id: 'como-chega',
     question: 'Como o produto chega?',
     answer: [
-      'Congelado, em embalagem fechada e identificada com lote, data de produção e validade. Os discos vêm separados por papel, para não grudarem, em caixas de [a confirmar: X kg]. O transporte é feito [a confirmar: em veículo refrigerado, com o produto mantido congelado].',
+      'Congelado, em embalagem fechada e identificada com lote, data de produção e validade. Os discos vêm separados por papel, para não grudarem.',
     ],
   },
   {
@@ -72,11 +76,12 @@ export const faqMaster: MasterItem[] = [
     id: 'validade',
     question: 'Qual é a validade?',
     answer: [
-      'Congelado a −18 °C ou menos, na embalagem original, a validade é de [a confirmar: X meses]. Depois de descongelado na geladeira, use em até [a confirmar: X dias].',
+      'A data vem impressa em cada embalagem, junto com o lote, e vale para o produto congelado a −18 °C ou menos, na embalagem original.',
     ],
   },
   {
     id: 'inspecao',
+    draft: true,
     question: 'O produto tem inspeção sanitária?',
     answer: [
       'Sim. A produção é feita sob inspeção oficial, registro [SIF/SIE/SIM nº 0000]. Se a vigilância sanitária ou o seu nutricionista pedirem, a gente envia a ficha técnica e os dados do registro.',
@@ -84,6 +89,7 @@ export const faqMaster: MasterItem[] = [
   },
   {
     id: 'nf',
+    draft: true,
     question: 'Vocês emitem nota fiscal? Como é o pagamento?',
     answer: [
       '[a confirmar: todo pedido sai com nota fiscal]. Pagamento por [a confirmar: Pix / boleto / cartão], [a confirmar: com prazo de X dias para clientes recorrentes].',
@@ -91,6 +97,7 @@ export const faqMaster: MasterItem[] = [
   },
   {
     id: 'troca',
+    draft: true,
     question: 'E se algum lote chegar fora do padrão?',
     answer: [
       '[a confirmar: política de troca. Ex.: avise em até X horas do recebimento, com foto da etiqueta, e a gente repõe ou credita no próximo pedido]. Como cada embalagem tem lote identificado, dá para rastrear exatamente o que aconteceu.',
@@ -98,6 +105,7 @@ export const faqMaster: MasterItem[] = [
   },
   {
     id: 'fornecimento',
+    draft: true,
     question: 'Vocês garantem o fornecimento toda semana?',
     answer: [
       'Com pedido recorrente, a sua entrega entra na programação combinada. [a confirmar: como o abastecimento é garantido, ex.: estoque de segurança para clientes ativos; aviso com X dias de antecedência se houver mudança de prazo.]',
@@ -105,6 +113,7 @@ export const faqMaster: MasterItem[] = [
   },
   {
     id: 'contrato',
+    draft: true,
     question: 'Preciso assinar contrato ou fidelidade?',
     answer: ['[a confirmar: não há fidelidade, você pede quando precisar / contrato de X meses para blend sob medida].'],
   },
@@ -112,11 +121,12 @@ export const faqMaster: MasterItem[] = [
     id: 'exclusivo',
     question: 'Posso ter um blend só meu?',
     answer: [
-      'Sim. No blend sob medida, a gente define com você os cortes, a proporção de gordura, a moagem e a gramatura, e testa na sua chapa até aprovar. A receita aprovada fica exclusiva para a sua casa. As condições (volume mínimo e prazo de desenvolvimento) são combinadas no contato.',
+      'Sim. No blend sob medida, a gente define com você os cortes, a proporção de gordura, a moagem e a gramatura, e testa na sua chapa até aprovar. A receita aprovada fica exclusiva para a sua casa. Volume mínimo e prazo de desenvolvimento são combinados no contato.',
     ],
   },
   {
     id: 'pf',
+    draft: true,
     question: 'Vocês vendem para pessoa física?',
     answer: [
       '[a confirmar: atendemos apenas empresas com CNPJ (hamburguerias, restaurantes, dark kitchens e food trucks) / também vendemos para pessoa física, com pedido mínimo de X].',
@@ -124,6 +134,7 @@ export const faqMaster: MasterItem[] = [
   },
   {
     id: 'resposta',
+    draft: true,
     question: 'Em quanto tempo vocês respondem?',
     answer: [
       '[a confirmar: prazo de resposta, ex.: em até 2 horas úteis], no horário de atendimento (seg a sex, 8h às 18h).',
@@ -131,32 +142,12 @@ export const faqMaster: MasterItem[] = [
   },
 ];
 
-const byId = (id: string): MasterItem => {
-  const item = faqMaster.find((q) => q.id === id);
-  if (!item) throw new Error(`FAQ sem id "${id}"`);
-  return item;
-};
+const published = faqMaster.filter((item) => !item.draft);
 
-/** /hamburguerias: as 16 perguntas, na ordem da lista mestra. */
-export const faqHamburguerias: FaqItem[] = faqMaster.map(({ question, answer }) => ({ question, answer }));
+/** /hamburguerias: todas as publicadas, na ordem da lista. */
+export const faqHamburguerias: FaqItem[] = published.map(({ question, answer }) => ({ question, answer }));
 
-/** Landing page: 14 perguntas. */
-export const faqLp: FaqItem[] = [
-  'amostra',
-  'amostra-paga',
-  'preco',
-  'minimo',
-  'entrega',
-  'como-chega',
-  'validade',
-  'inspecao',
-  'nf',
-  'troca',
-  'fornecimento',
-  'contrato',
-  'exclusivo',
-  'pf',
-].map((id) => {
-  const item = byId(id);
-  return { question: item.question, answer: item.answerLp ?? item.answer };
-});
+/** Landing page: sem armazenamento, que só interessa a quem já compra. */
+export const faqLp: FaqItem[] = published
+  .filter((item) => item.id !== 'armazenar')
+  .map(({ question, answer, answerLp }) => ({ question, answer: answerLp ?? answer }));

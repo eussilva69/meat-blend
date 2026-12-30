@@ -1,54 +1,46 @@
-import Link from 'next/link';
-import { blendContactHref, blends } from '@/content/blends';
+import { blends } from '@/content/blends';
+import { gramsList } from '@/lib/format';
 
-/** Tabela-resumo "Os blends lado a lado" (/blends), gerada de src/content/blends.ts. */
+const columns = ['Blend', 'Cortes', 'Carne / gordura', 'Gramaturas', 'Formato'] as const;
+
+/**
+ * Os blends lado a lado em /blends. O nome leva à ficha, na mesma página.
+ * No celular cada linha vira um bloco (`data-label` dá o nome da coluna). Os `role` explícitos
+ * mantêm a tabela para leitores de tela mesmo com `display: grid`.
+ */
 export function SpecTable() {
   return (
-    <div className="container">
-      <div className="spec-table-wrap" tabIndex={0} role="region" aria-labelledby="spec-cap">
-        <table className="spec-table">
-          <caption id="spec-cap">Os blends lado a lado</caption>
-          <thead>
-            <tr>
-              <th scope="col">Blend</th>
-              <th scope="col">Cortes</th>
-              <th scope="col">Carne / gordura</th>
-              <th scope="col">Gramaturas</th>
-              <th scope="col">Formato</th>
-              <th scope="col">Ação</th>
+    <table className="table" role="table">
+      <caption className="sr-only">Os blends lado a lado: cortes, proporção, gramaturas e formato</caption>
+      <thead role="rowgroup">
+        <tr role="row">
+          {columns.map((column) => (
+            <th scope="col" role="columnheader" key={column}>
+              {column}
+            </th>
+          ))}
+        </tr>
+      </thead>
+      <tbody role="rowgroup">
+        {blends.map((b) => {
+          const cells =
+            b.kind === 'standard'
+              ? [b.cuts, `${b.lean} / ${b.fat}`, gramsList(b.weights), b.formatShort]
+              : [b.table.cuts, b.table.ratio, b.table.weights, b.table.format];
+          return (
+            <tr key={b.slug} role="row">
+              <th scope="row" role="rowheader">
+                <a href={`#${b.slug}`}>{b.name}</a>
+              </th>
+              {cells.map((cell, i) => (
+                <td key={columns[i + 1]} role="cell" data-label={columns[i + 1]}>
+                  {cell}
+                </td>
+              ))}
             </tr>
-          </thead>
-          <tbody>
-            {blends.map((b) => {
-              const cells =
-                b.kind === 'standard'
-                  ? {
-                      cuts: b.cuts,
-                      ratio: `${b.lean}/${b.fat}`,
-                      weights: `${b.weights.join(' · ')} g`,
-                      format: b.formatShort,
-                      action: 'Testar',
-                    }
-                  : { ...b.table, action: 'Desenvolver' };
-              return (
-                <tr key={b.slug}>
-                  <th scope="row">{b.name}</th>
-                  <td>{cells.cuts}</td>
-                  <td>{cells.ratio}</td>
-                  <td>{cells.weights}</td>
-                  <td>{cells.format}</td>
-                  <td>
-                    <Link href={blendContactHref(b)}>
-                      {cells.action}
-                      <span className="sr-only"> o blend {b.name}</span>
-                    </Link>
-                  </td>
-                </tr>
-              );
-            })}
-          </tbody>
-        </table>
-      </div>
-    </div>
+          );
+        })}
+      </tbody>
+    </table>
   );
 }

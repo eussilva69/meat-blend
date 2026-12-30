@@ -33,6 +33,14 @@ export const pages = {
     crumb: 'Blends',
     priority: 0.9,
   },
+  simulador: {
+    path: '/simulador',
+    title: 'Simulador de custo de carne por hambúrguer',
+    description:
+      'Calcule quanto a carne pesa em cada burger e no mês: informe o preço do quilo, a gramatura e o volume da sua hamburgueria. Grátis e sem cadastro.',
+    crumb: 'Simulador de custo',
+    priority: 0.8,
+  },
   hamburguerias: {
     path: '/hamburguerias',
     title: 'Hambúrguer congelado para hamburguerias',
@@ -70,7 +78,7 @@ export const pages = {
     path: '/amostra',
     title: 'Amostra de blend para hamburgueria',
     description:
-      'Teste na sua chapa: blend de carne bovina com gordura padronizada, gramatura exata e entrega congelada. Peça sua amostra pelo WhatsApp em 30 segundos.',
+      'Teste na sua chapa: blend de carne bovina com gordura padronizada, gramatura exata e entrega congelada. Peça sua amostra pelo WhatsApp.',
     priority: 0.8,
   },
   privacidade: {
@@ -89,4 +97,4 @@ export const pages = {
 } satisfies Record<string, PageSeo>;
 
 /** Data de última modificação informada no sitemap. */
-export const contentUpdatedAt = '2026-11-12';
+export const contentUpdatedAt = '2026-12-30';

@@ -26,7 +26,7 @@ const clean = (pathname: string): string => (pathname.length > 1 ? pathname.repl
 
 export function rememberVisit(pathname: string, search: URLSearchParams): void {
   const utm = ['utm_source', 'utm_medium', 'utm_campaign']
-    .map((k) => search.get(k))
+    .map((k) => search.get(k)?.replace(/\s+/g, ' ').trim().slice(0, 80))
     .filter(Boolean)
     .join(' / ');
   if (utm) safe.set('mb-utm', utm);

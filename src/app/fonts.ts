@@ -2,7 +2,7 @@ import localFont from 'next/font/local';
 
 /**
  * Exo (marca/títulos): WOFF2 variável (100–900) com subset latino (~20 KB), gerado a partir do
- * arquivo oficial do cliente (Exo-Variable.ttf, guardado em estatico/assets/fonts). Licença OFL
+ * arquivo oficial do cliente (Exo-Variable.ttf). Licença OFL
  * em ./fonts/Exo-OFL.txt. Exposta como --font-exo e ligada a --f-display em src/styles/tokens.css.
  */
 export const exo = localFont({

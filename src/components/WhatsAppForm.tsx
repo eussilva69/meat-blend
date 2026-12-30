@@ -12,7 +12,6 @@ import {
 } from '@/content/forms';
 import { mailtoLink, site, waLink } from '@/content/site';
 import { getFromPage, getOrigin } from '@/lib/attribution';
-import { withMarkers } from '@/lib/markers';
 import { buildMailto, buildWhatsAppMessage, type FieldLabels } from '@/lib/whatsapp';
 import { Icon } from './Icon';
 import { NewTab } from './NewTab';
@@ -26,6 +25,7 @@ import { NewTab } from './NewTab';
  *   zera `opener` em seguida. Status A (abriu) ou B (bloqueado, com botão para abrir) e
  *   alternativa por e-mail com o mesmo texto.
  * - Linhas automáticas *Origem:* (UTMs) e *Página:* (página anterior / fixa na LP).
+ * - `method="dialog"`: sem JavaScript o envio não faz nada, em vez de pôr os dados na URL.
  * - Pré-seleção pela URL (?blend=Smash, ?volume=…, ?mensagem=…) com aviso "Blend escolhido".
  */
 
@@ -44,6 +44,9 @@ function OptionalTag({ show }: { show?: boolean }) {
 }
 
 type FieldProps = { field: FormField; idPrefix: string; error?: string; onEdit: (name: string) => void };
+
+const pickedBlends = (form: HTMLFormElement): string[] =>
+  [...form.querySelectorAll<HTMLInputElement>('[name="blend"]:checked')].map((input) => input.value);
 
 function Field({ field, idPrefix, error, onEdit }: FieldProps) {
   const id = `${idPrefix}-${field.id}`;
@@ -109,6 +112,7 @@ function Field({ field, idPrefix, error, onEdit }: FieldProps) {
             name={field.name}
             required={field.required}
             placeholder={field.placeholder}
+            maxLength={600}
             onChange={clear}
             {...a11y}
           />
@@ -129,6 +133,7 @@ function Field({ field, idPrefix, error, onEdit }: FieldProps) {
             type="text"
             autoComplete={field.autoComplete}
             placeholder={field.placeholder}
+            maxLength={120}
             required={field.required}
             onChange={clear}
             {...a11y}
@@ -166,8 +171,7 @@ function PrefillFromUrl({
         }
       });
     });
-    const picked = [...form.querySelectorAll<HTMLInputElement>('[name="blend"]:checked')].map((i) => i.value);
-    onPicked(picked);
+    onPicked(pickedBlends(form));
   }, [formRef, searchParams, onPicked]);
 
   return null;
@@ -186,8 +190,8 @@ function StatusBody({ status }: { status: Status }) {
             <a href={status.wa} target="_blank" rel="noopener">
               {formStatus.opened.retry}
               <NewTab />
-            </a>{' '}
-            · <a href={status.mail}>{formStatus.email}</a>
+            </a>
+            <a href={status.mail}>{formStatus.email}</a>
           </p>
         </div>
       </>
@@ -201,7 +205,7 @@ function StatusBody({ status }: { status: Status }) {
           <strong>{formStatus.blocked.lead}</strong> {formStatus.blocked.text}
         </p>
         <p>
-          <a className="btn btn--red" href={status.wa} target="_blank" rel="noopener">
+          <a className="btn" href={status.wa} target="_blank" rel="noopener">
             <Icon name="wa" />
             {formStatus.blocked.openButton}
             <NewTab />
@@ -237,6 +241,13 @@ export function WhatsAppForm({ config }: { config: WhatsAppFormConfig }) {
       delete next[name];
       return next;
     });
+
+  /** Editou depois de enviar: a mensagem pronta ficou velha e some. O aviso de blends acompanha a escolha. */
+  const handleChange = (event: FormEvent<HTMLFormElement>) => {
+    const { target, currentTarget } = event;
+    setStatus(null);
+    if (picked.length && target instanceof HTMLInputElement && target.name === 'blend') setPicked(pickedBlends(currentTarget));
+  };
 
   const handleSubmit = (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
@@ -279,7 +290,7 @@ export function WhatsAppForm({ config }: { config: WhatsAppFormConfig }) {
   };
 
   return (
-    <form ref={formRef} className="form" onSubmit={handleSubmit} noValidate>
+    <form ref={formRef} className="form" method="dialog" onSubmit={handleSubmit} onChange={handleChange} noValidate>
       {picked.length ? (
         <p className="form__picked">
           Blend escolhido: <strong>{picked.join(', ')}</strong>. Dá para mudar mais abaixo.
@@ -305,13 +316,12 @@ export function WhatsAppForm({ config }: { config: WhatsAppFormConfig }) {
         ),
       )}
 
-      <button className="btn btn--red btn--block" type="submit">
+      <button className="btn btn--block" type="submit">
         <Icon name="wa" />
         {config.submit}
       </button>
 
       <p className="form__note">
-        {config.note.lead ? <>{withMarkers(config.note.lead)} </> : null}
         {config.note.privacyBefore}
         {config.privacyNewTab ? (
           <Link href="/privacidade" target="_blank" rel="noopener">

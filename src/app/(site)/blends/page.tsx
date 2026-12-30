@@ -1,16 +1,16 @@
-import { BlendPills } from '@/components/BlendPills';
-import { BlendRow } from '@/components/BlendRow';
-import { FormatCards } from '@/components/Cards';
+import { BlendSheet, CustomSheet } from '@/components/BlendSheet';
 import { CtaBand } from '@/components/CtaBand';
 import { JsonLd } from '@/components/JsonLd';
+import { Ox } from '@/components/Ox';
 import { PageHero } from '@/components/PageHero';
+import { Photo } from '@/components/Photo';
 import { SectionHead } from '@/components/SectionHead';
 import { SpecTable } from '@/components/SpecTable';
-import { Tips } from '@/components/Steps';
-import { blends, formats } from '@/content/blends';
-import { photos } from '@/content/images';
+import { TextList } from '@/components/Steps';
+import { customBlend, featuredBlends, formats } from '@/content/blends';
 import { pages } from '@/content/pages';
 import { griddleTips } from '@/content/process';
+import { imageSizes } from '@/lib/imageSizes';
 import { buildMetadata } from '@/lib/metadata';
 import { breadcrumb } from '@/lib/schema';
 
@@ -20,45 +20,55 @@ export default function BlendsPage() {
   return (
     <main id="conteudo">
       <JsonLd data={breadcrumb(pages.blends.crumb, pages.blends.path)} />
-      <PageHero
-        crumb="blends"
-        title="Blends de carne para cada estilo de burger."
-        lead="Clássico, Costela, Smash e Fraldinha prontos para a chapa, ou um blend sob medida só da sua casa. Todos com gordura padronizada e gramatura exata, em disco, bolinha smash ou a granel."
-        media={{
-          image: { ...photos.medalhoesCrus4x3, alt: 'Porções de carne bovina crua sobre papel' },
-          ribbon: 'seal',
-        }}
-        num="/02"
-      />
 
-      <section className="bg-paper" aria-label="Linha de blends">
-        <BlendPills items={blends.map(({ slug, name }) => ({ slug, name }))} />
-        <SpecTable />
-        <div className="container">
-          {blends.map((blend, i) => (
-            <BlendRow key={blend.slug} blend={blend} priority={i === 0} />
+      <PageHero
+        tone="on-red"
+        title="Um blend para cada estilo de burger"
+        lead="Gordura certa, peso exato. Escolha o seu e veja a ficha."
+      >
+        <ul className="lineup">
+          {featuredBlends.map((blend) => (
+            <li key={blend.slug}>
+              <a href={`#${blend.slug}`}>
+                <span className="lineup__name">{blend.name}</span>
+                <Photo className="lineup__burger" image={blend.image} alt="" sizes={imageSizes.shelf} priority />
+              </a>
+            </li>
+          ))}
+        </ul>
+      </PageHero>
+
+      <div className="section on-white">
+        <div className="container sheets">
+          {featuredBlends.map((blend, i) => (
+            <BlendSheet key={blend.slug} blend={blend} tone={i % 2 ? 'on-dark' : 'on-red'} />
           ))}
         </div>
-        <div className="section--tight" />
-      </section>
+      </div>
 
-      {/* FORMATOS */}
-      <section className="section bg-cream" aria-labelledby="formatos-titulo">
+      <section className="section on-rose" aria-labelledby="tabela-titulo">
         <div className="container">
-          <SectionHead eyebrow="Formatos" titleId="formatos-titulo" title="Disco, bolinha smash ou a granel." />
-          <FormatCards items={formats} />
+          <SectionHead titleId="tabela-titulo" title="Lado a lado" />
+          <SpecTable />
         </div>
       </section>
 
-      {/* DICAS */}
-      <section className="section bg-char" aria-labelledby="dicas-titulo">
+      <CustomSheet blend={customBlend} />
+
+      <section className="section on-white" aria-labelledby="formatos-titulo">
         <div className="container">
-          <SectionHead
-            eyebrow="Na chapa"
-            titleId="dicas-titulo"
-            title="Quatro regras para tirar o máximo do blend."
-          />
-          <Tips items={griddleTips} />
+          <SectionHead titleId="formatos-titulo" title="Disco, bolinha ou a granel" />
+          <TextList items={formats} className="text-list text-list--3" />
+        </div>
+      </section>
+
+      <section className="section with-ox with-ox--left on-dark" aria-labelledby="dicas-titulo">
+        <Ox />
+        <div className="container split split--top">
+          <h2 className="h1" id="dicas-titulo">
+            Na chapa, quatro cuidados
+          </h2>
+          <TextList items={griddleTips} />
         </div>
       </section>
 
